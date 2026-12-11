@@ -8,7 +8,7 @@ all three.
 | --- | --- | --- |
 | `leakage-card.html` | `notes/referral-analytics/encoder-first/leakage-card.png` | Field note No. 01, and the series index |
 | `fold-spread-card.html` | `notes/referral-analytics/stop-tuning/fold-spread-card.png` | Field note No. 02 |
-| `home-card.html` | `og-image.png` | The home page |
+| `home-card.html` | `og-image.png` (2400x1260) | The home page |
 
 ## The SVG is duplicated
 
@@ -68,5 +68,7 @@ path.
 ## Meta tags
 
 Each article declares `og:image`, `og:image:width` (1200), `og:image:height`
-(630), `og:image:alt`, and `twitter:image`. Changing a card's dimensions means
+(630), `og:image:alt`, and `twitter:image`. The home page card is laid out at
+1200x630 but rendered at twice that (2400x1260), so its tags say so; LinkedIn
+otherwise shows its text soft. Changing a card's dimensions means
 updating the width and height tags too.
