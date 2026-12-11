@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>og-image: home page card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;600;700;800&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --ink: #1c1917;
+    --ink-2: #3f3f46;
+    --muted: #78716c;
+    --blue: #0969da;
+    --teal: #0d9488;
+    --orange: #d97706;
+    --green: #22c55e;
+    --sans: "Mona Sans", "Ubuntu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: var(--bg);
+    font-family: var(--sans);
+    color: var(--ink);
+  }
+  .bar { position: absolute; top: 0; left: 0; right: 0; height: 10px; display: flex; }
+  .bar span { flex: 1; }
+  .bar span:nth-child(1) { background: var(--blue); }
+  .bar span:nth-child(2) { background: var(--teal); }
+  .bar span:nth-child(3) { background: var(--orange); }
+
+  .status {
+    position: absolute; top: 67px; right: 73px;
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 22px 14px 20px;
+    background: #fff; border: 1px solid #e7e5e4; border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    font-size: 21px; font-weight: 600; color: #57534e;
+  }
+  .status::before {
+    content: ""; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--green);
+  }
+
+  main { position: absolute; left: 72px; right: 72px; top: 238px; }
+  h1 { font-size: 76px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+  .role {
+    margin-top: 26px; font-size: 33px; font-weight: 600; color: var(--ink-2);
+    letter-spacing: -0.01em;
+  }
+  .role .pm { color: var(--blue); }
+  .role .sep { color: var(--muted); margin: 0 12px; }
+  .lede {
+    margin-top: 22px; max-width: 900px;
+    font-size: 26px; font-weight: 400; line-height: 1.45; color: var(--muted);
+  }
+  .url {
+    position: absolute; left: 72px; top: 528px;
+    display: flex; align-items: center; gap: 9px;
+    font-size: 28px; font-weight: 700; color: var(--blue);
+  }
+  .url i { width: 15px; height: 15px; border-radius: 4px; display: block; }
+  .url i:nth-child(1) { background: var(--blue); }
+  .url i:nth-child(2) { background: var(--teal); }
+  .url i:nth-child(3) { background: var(--orange); margin-right: 8px; }
+</style>
+</head>
+<body>
+  <div class="bar"><span></span><span></span><span></span></div>
+  <div class="status">Open to new product roles</div>
+  <main>
+    <h1>Yingzhi Vilimelis Aceituno</h1>
+    <p class="role"><span class="pm">Product Manager</span><span class="sep">·</span>AI &amp; Data<span class="sep">·</span>Builder</p>
+    <p class="lede">I take ideas from a blank page to a finished product that's pleasant to use.</p>
+  </main>
+  <div class="url"><i></i><i></i><i></i>yingzhiva.github.io</div>
+</body>
+</html>

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # Rebuild the Open Graph preview cards from the generators in this directory.
-# Each generator renders to a 1200x630 PNG that sits next to its article.
+# Each generator renders to a 1200x630 PNG that sits next to the page it
+# previews.
 #
 # Chromium here is a snap, so it has a private /tmp and cannot read anything
 # outside $HOME. The source HTML is staged next to its output before rendering
@@ -24,6 +25,7 @@ render() {
     --force-device-scale-factor=1 \
     --user-data-dir="$dir/.cr-profile" \
     --window-size=1200,630 \
+    --virtual-time-budget=8000 \
     --screenshot="$out" \
     "file://$dir/.og-build.html" 2>/dev/null
   rm -rf "$dir/.og-build.html" "$dir/.cr-profile"
@@ -36,3 +38,6 @@ render "$root/_og/leakage-card.html" \
 
 render "$root/_og/fold-spread-card.html" \
        "$root/notes/referral-analytics/stop-tuning/fold-spread-card.png"
+
+render "$root/_og/home-card.html" \
+       "$root/og-image.png"

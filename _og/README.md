@@ -1,13 +1,14 @@
 # Open Graph card generators
 
 Each `*-card.html` here is a standalone 1200x630 page that renders to the PNG a
-social platform shows when the article is shared. Run `./render.sh` to rebuild
-both.
+social platform shows when the page is shared. Run `./render.sh` to rebuild
+all three.
 
 | Generator | Output | Used by |
 | --- | --- | --- |
 | `leakage-card.html` | `notes/referral-analytics/encoder-first/leakage-card.png` | Field note No. 01, and the series index |
 | `fold-spread-card.html` | `notes/referral-analytics/stop-tuning/fold-spread-card.png` | Field note No. 02 |
+| `home-card.html` | `og-image.png` | The home page |
 
 ## The SVG is duplicated
 
@@ -44,11 +45,16 @@ committed palette is correct.
 
 ## Fonts
 
-The template asks for Ubuntu Sans and Ubuntu Mono rather than the site's
+`home-card.html` loads Mona Sans from Google Fonts, so rendering it needs a
+network connection; `render.sh` gives each page eight seconds of virtual time
+to load before the screenshot. Its text mirrors the home page hero (role line
+and first sentence): change one, change the other.
+
+The two field-note cards ask for Ubuntu Sans and Ubuntu Mono rather than the site's
 `-apple-system` / Segoe UI stack, because those are what this machine has
 installed. Rendering elsewhere may shift the type. If you want the cards to
 match the live site exactly, install the real faces and update the `--sans` and
-`--mono` values in both generators.
+`--mono` values in both of them.
 
 ## Chromium is a snap
 
